@@ -5,6 +5,7 @@ import pygame
 import pymunk
 import pymunk.pygame_util
 from pymunk import Vec2d
+import gymnasium as gym
 
 
 def main():
@@ -65,12 +66,13 @@ def main():
     hor_flipper_shape.group = ver_flipper_shape.group = 1
     hor_flipper_shape.elasticity = ver_flipper_shape.elasticity = 0.4
 
-    hor_range_len = 200
+    hor_range_len = 100
     ver_range_len = 100
-    hor_orig_x = 200
+    hor_orig_x = 250
     ver_orig_y = 400
     hor_flipper_body.position = hor_orig_x, 500
     ver_flipper_body.position = 300, ver_orig_y
+
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -78,25 +80,25 @@ def main():
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 running = False
 
-            elif event.type == pygame.KEYDOWN and event.key == pygame.K_j:
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_j:
                 if hor_flipper_body.position.x < hor_orig_x + hor_range_len/2:
                     hor_flipper_body.position += (10, 0)
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_k:
                 if hor_flipper_body.position.x > hor_orig_x - hor_range_len/2:
                     hor_flipper_body.position -= (10, 0)
-            elif event.type == pygame.KEYDOWN and event.key == pygame.K_f:
+
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_f:
                 if ver_flipper_body.position.y < ver_orig_y + ver_range_len/2:
                     ver_flipper_body.position += (0, 10)
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_d:
                 if ver_flipper_body.position.y > ver_orig_y - ver_range_len/2:
                     ver_flipper_body.position -= (0, 10)
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_b:
-
                 mass = 1
                 radius = random.randint(5, 25)
                 inertia = pymunk.moment_for_circle(mass, 0, radius, (0, 0))
                 body = pymunk.Body(mass, inertia)
-                x = random.randint(115, 350)
+                x = random.randint(200, 350)
                 body.position = x, 200
                 shape = pymunk.Circle(body, radius, (0, 0))
                 shape.elasticity = 0.95
@@ -116,9 +118,12 @@ def main():
         for ball in balls:
             if ball.body.position.get_distance((300, 300)) > 1000:
                 to_remove.append(ball)
+            if ball.body.position[1] > 550:
+                print('ball below hole!')
+                to_remove.append(ball)
 
         for ball in to_remove:
-            space.remove(ball.body, ball)
+            space.remove(ball)
             balls.remove(ball)
 
         ### Update physics
