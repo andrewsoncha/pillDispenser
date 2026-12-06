@@ -4,6 +4,7 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.env_checker import check_env
 from stable_baselines3.common.vec_env import SubprocVecEnv
+from stable_baselines3.common.callbacks import CheckpointCallback
 import cv2
 import os
 
@@ -30,7 +31,8 @@ if __name__ == '__main__':
 
     model = PPO('MultiInputPolicy', trainEnv, verbose=1, tensorboard_log='./log/')
 
-    model.learn(total_timesteps=TRAIN_TIMESTEPS)
+    checkpoint_callback = CheckpointCallback(save_freq=1_000_000, save_path'./log', name_prefix='flipper_PPO_model')
+    model.learn(total_timesteps=TRAIN_TIMESTEPS, callback=checkpoint_callback)
     # model.save('pillDispenserTrained.zip')
     # model = PPO.load('pillDispenserTrained.zip')
 
