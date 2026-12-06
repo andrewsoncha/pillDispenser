@@ -30,9 +30,9 @@ if __name__ == '__main__':
 
     model = PPO('MultiInputPolicy', trainEnv, verbose=1, tensorboard_log='./log/')
 
-    # model.learn(total_timesteps=TRAIN_TIMESTEPS)
+    model.learn(total_timesteps=TRAIN_TIMESTEPS)
     # model.save('pillDispenserTrained.zip')
-    model = PPO.load('pillDispenserTrained.zip')
+    # model = PPO.load('pillDispenserTrained.zip')
 
     # vec_env = model.get_env()
     eval_env = Env(seed=99)

@@ -19,6 +19,8 @@ class ImgEnv(gym.Env):
     MAX_TIMESTEP = 70
     SCREEN_WIDTH = 600
     SCREEN_HEIGHT = 600
+    OBS_IMG_WIDTH = 64
+    OBS_IMG_HEIGHT = 64
     def addBall(self):
         mass = 1
         radius = random.randint(5, 25)
@@ -96,7 +98,7 @@ class ImgEnv(gym.Env):
 
         # vertical flipper (rearrange pills near hole)
         self.ver_flipper_body = pymunk.Body(mass, ver_moment, body_type=pymunk.Body.KINEMATIC)
-        self.ver_flipper_body.position = 150, 500
+        self.ver_flipper_body.position = 150, 550
         ver_flipper_shape = pymunk.Poly(self.ver_flipper_body, ver_fp)
         self.space.add(self.ver_flipper_body, ver_flipper_shape)
 
@@ -111,7 +113,7 @@ class ImgEnv(gym.Env):
         self.init_hor_orig_x = 250
         self.init_ver_orig_y = 400
         self.hor_flipper_body.position = self.init_hor_orig_x, 500
-        self.ver_flipper_body.position = 300, self.init_ver_orig_y
+        self.ver_flipper_body.position = 350, self.init_ver_orig_y
         self.removed_ball_cnt = 0
         self.prev_removed_ball_cnt = 0
         for i in range(self.INIT_BALL_N):
@@ -125,7 +127,7 @@ class ImgEnv(gym.Env):
                 "hor_flipper_x": spaces.Box(-1.0, 1.0, shape=(1, ), dtype=np.float64),
                 "ver_flipper_y": spaces.Box(-1.0, 1.0, shape=(1, ), dtype=np.float64),
                 "ball_distances": spaces.Box(0.0, self.MAX_DIST, shape=(self.INIT_BALL_N, ), dtype=np.float64),
-                "image": spaces.Box(0, 255, shape=(self.SCREEN_WIDTH//2, self.SCREEN_HEIGHT//2, 3), dtype=np.uint8)
+                "image": spaces.Box(0, 255, shape=(self.OBS_IMG_WIDTH, self.OBS_IMG_HEIGHT, 3), dtype=np.uint8)
             }
         )
         self.screen = pygame.display.set_mode((self.SCREEN_WIDTH, self.SCREEN_HEIGHT))
@@ -170,6 +172,7 @@ class ImgEnv(gym.Env):
         displayImg = img
         # cv2.imshow('displayImg', displayImg)
         # cv2.waitKey(10)
+        img = cv2.resize(img, (self.OBS_IMG_WIDTH, self.OBS_IMG_HEIGHT))
         return img
 
     def step(self, action):

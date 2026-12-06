@@ -9,7 +9,7 @@ import os
 
 def make_env(rank):
     def _init():
-        env = ImgEnv(render_mode = 'rgb_array', map_seed=rank)
+        env = ImgEnv(map_seed=rank)
         env = Monitor(env)
         return env
     return _init
