@@ -30,7 +30,8 @@ if __name__ == '__main__':
 
     model = PPO('MultiInputPolicy', trainEnv, verbose=1, tensorboard_log='./log/')
 
-    model.learn(total_timesteps=TRAIN_TIMESTEPS)
+    checkpoint_callback = CheckpointCallback(save_freq=1_000_000, save_path'./log', name_prefix='flipper_PPO_model')
+    model.learn(total_timesteps=TRAIN_TIMESTEPS, callback=checkpoint_callback)
     model.save('pillDispenserImgTrained.zip')
     # model = PPO.load('pillDispenserTrained.zip')
 
