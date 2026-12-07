@@ -10,7 +10,7 @@ import os
 
 def make_env(rank):
     def _init():
-        env = ImgEnv(map_seed=rank)
+        env = ImgEnv(seed=rank)
         env = Monitor(env)
         return env
     return _init
