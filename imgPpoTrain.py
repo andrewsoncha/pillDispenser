@@ -24,10 +24,10 @@ if __name__ == '__main__':
     env = ImgEnv()
     check_env(env)
 
-    N_ENVS = 32 
-    # vecEnv = SubprocVecEnv([make_env(i) for i in range(N_ENVS)])
-    trainEnv = env
-    # trainEnv = vecEnv
+    N_ENVS = 128 
+    vecEnv = SubprocVecEnv([make_env(i) for i in range(N_ENVS)])
+    # trainEnv = env
+    trainEnv = vecEnv
 
     model = PPO('MultiInputPolicy', trainEnv, verbose=1, tensorboard_log='./log/')
 
