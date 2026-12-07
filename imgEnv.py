@@ -110,8 +110,8 @@ class ImgEnv(gym.Env):
 
         self.hor_range_len = 100
         self.ver_range_len = 100
-        self.init_hor_orig_x = 250
-        self.init_ver_orig_y = 400
+        self.init_hor_orig_x = 250 + np.random.randint(-self.hor_range_len//2, self.hor_range_len//2)
+        self.init_ver_orig_y = 400 + np.random.randint(-self.ver_range_len//2, self.ver_range_len//2)
         self.hor_flipper_body.position = self.init_hor_orig_x, 500
         self.ver_flipper_body.position = 350, self.init_ver_orig_y
         self.removed_ball_cnt = 0
@@ -212,7 +212,15 @@ class ImgEnv(gym.Env):
         done = False
         self.env_timestep+=1
         if self.env_timestep > self.MAX_TIMESTEP:
+            if self.removed_ball_cnt == 0: # If no balls were fallen at all, worst case penalty
+                reward = -3.0
+            else:
+                reward = self.getReward()
             done = True
+            obs = self._get_obs()
+            info = self._get_info()
+            return obs, reward, done, truncated, info
+
 
         obs = self._get_obs()
         info = self._get_info()
@@ -244,5 +252,7 @@ if __name__ == "__main__":
         obs, reward, done, _, info = env.step(0)
         print('info: ', info)
         print('reward: ', reward)
+        if done:
+            obs, info = env.reset()
         env.render()
-        sleep(0.1)
+        sleep(0.01)
