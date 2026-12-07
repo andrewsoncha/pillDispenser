@@ -143,10 +143,10 @@ class ImgEnv(gym.Env):
             return 0.0
         elif self.removed_ball_cnt == 1:
             if self.prev_removed_ball_cnt == 0:
-                return 0.5
+                return 2.0
             else:
                 # return 0.0
-                return 0.5
+                return 1.0
         elif self.removed_ball_cnt > 1:
             if self.removed_ball_cnt > self.prev_removed_ball_cnt:
                 return -1.5
