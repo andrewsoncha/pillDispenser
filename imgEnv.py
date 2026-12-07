@@ -16,14 +16,14 @@ from time import sleep
 class ImgEnv(gym.Env):
     INIT_BALL_N = 10
     MAX_DIST = 9999.0
-    MAX_TIMESTEP = 70
+    MAX_TIMESTEP = 140
     SCREEN_WIDTH = 600
     SCREEN_HEIGHT = 600
     OBS_IMG_WIDTH = 64
     OBS_IMG_HEIGHT = 64
     def addBall(self):
         mass = 1
-        radius = random.randint(5, 25)
+        radius = random.randint(15, 25)
         inertia = pymunk.moment_for_circle(mass, 0, radius, (0, 0))
         body = pymunk.Body(mass, inertia)
         x = random.randint(200, 350)
